@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Employee Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <img src="assets/images/hero-office.avif" alt="Office"/>
+    <div class="hero-left-overlay">
+      <div class="hero-logo">Employee <em> Form</em></div>
+      <div class="hero-quote">Where great<br/>teams begin.</div>
+      <div class="hero-sub">Manage your people with clarity, care, and a little elegance.</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="form-head">
+      <div class="form-title">Add an <span>Employee</span></div>
+      <div class="form-desc">Fill in the details — they'll appear in the directory below.</div>
+    </div>
+
+    <form id="employee-form" novalidate>
+      <div class="fg">
+        <div class="sec">Personal</div>
+        <div class="field">
+          <label>Full Name</label>
+          <input id="f-name" name="name" type="text" placeholder="Jane Doe"/>
+          <div class="error-text" data-for="name"></div>
+        </div>
+        <div class="field">
+          <label>Employee Code</label>
+          <input id="f-code" name="code" type="text" placeholder="EMP-1001"/>
+          <div class="error-text" data-for="code"></div>
+        </div>
+        <div class="field">
+          <label>Work Email</label>
+          <input id="f-email" name="email" type="email" placeholder="jane@company.com"/>
+          <div class="error-text" data-for="email"></div>
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input id="f-phone" name="phone" type="text" placeholder="10-digit number"/>
+          <div class="error-text" data-for="phone"></div>
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <select id="f-gender" name="gender">
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option><option>Prefer not to say</option>
+          </select>
+          <div class="error-text" data-for="gender"></div>
+        </div>
+        <div class="field">
+          <label>Date of Joining</label>
+          <input id="f-doj" name="doj" type="date"/>
+          <div class="error-text" data-for="doj"></div>
+        </div>
+
+        <div class="sec">Role</div>
+        <div class="field">
+          <label>Department</label>
+          <select id="f-dept" name="dept">
+            <option value="">Select</option>
+            <option>Engineering</option><option>Product</option><option>Design</option>
+            <option>Marketing</option><option>Sales</option><option>Finance</option>
+            <option>HR</option><option>Operations</option>
+          </select>
+          <div class="error-text" data-for="dept"></div>
+        </div>
+        <div class="field">
+          <label>Designation</label>
+          <input id="f-desig" name="desig" type="text" placeholder="e.g. Senior Developer"/>
+          <div class="error-text" data-for="desig"></div>
+        </div>
+        <div class="field">
+          <label>Employment Type</label>
+          <select id="f-type" name="type">
+            <option value="">Select</option>
+            <option>Full-time</option><option>Contract</option><option>Intern</option>
+          </select>
+          <div class="error-text" data-for="type"></div>
+        </div>
+        <div class="field">
+          <label>Work Mode</label>
+          <select id="f-mode" name="mode">
+            <option value="">Select</option>
+            <option>Onsite</option><option>Hybrid</option><option>Remote</option>
+          </select>
+          <div class="error-text" data-for="mode"></div>
+        </div>
+        <div class="field">
+          <label>Monthly Salary (₹)</label>
+          <input id="f-salary" name="salary" type="number" placeholder="e.g. 75000"/>
+          <div class="error-text" data-for="salary"></div>
+        </div>
+        <div class="field">
+          <label>Office Location</label>
+          <input id="f-loc" name="loc" type="text" placeholder="Mumbai HQ"/>
+          <div class="error-text" data-for="loc"></div>
+        </div>
+
+        <div class="sec">Notes</div>
+        <div class="field full">
+          <label>Additional Notes</label>
+          <textarea id="f-notes" name="notes" row="4" placeholder="Any extra details..."></textarea>
+          <div class="error-text" data-for="notes"></div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button id="submit-btn" class="form-btn" type="submit">Add to Directory →</button>
+        <button id="cancel-edit-btn" class="form-btn secondary hidden" type="button">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DIRECTORY -->
+<div class="dir-section">
+  <div class="dir-header">
+    <div class="dir-title">Employee<br/><span>Directory</span></div>
+    <div class="dir-count" id="dir-count"><strong>0</strong> members</div>
+  </div>
+
+  <div class="dir-table-wrap">
+    <table class="dir-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Code</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Gender</th>
+          <th>Department</th>
+          <th>Designation</th>
+          <th>Type</th>
+          <th>Mode</th>
+          <th>Location</th>
+          <th>Joining</th>
+          <th>Salary</th>
+          <th>Notes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="employeeRows">
+        <tr class="empty-row">
+          <td colspan="14">No employees yet. Fill the form above to add the first record.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer>&copy; 2026 Employee Management System</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
